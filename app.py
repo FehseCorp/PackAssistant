@@ -27,7 +27,7 @@ logging.basicConfig(level=logging.INFO)
 @app.route('/', methods=['GET', 'POST'])
 def home():
     question = ''
-    ref_urls = 'https://raw.githubusercontent.com/Azure/AzureMonitorStarterPacks/refs/heads/main/Docs/authoring.md'
+    ref_urls = 'https://raw.githubusercontent.com/Azure/AzureMonitorStarterPacks/refs/heads/main/Docs/authoring.md,https://raw.githubusercontent.com/Azure/AzureMonitorStarterPacks/refs/heads/main/Packs/PacksDef.json'
     answer = ''
     if request.method == 'POST':
         question = request.form.get('question', '')
@@ -48,6 +48,15 @@ def home():
             h1 { font-family: var(--ui-font); font-weight: 600; }
             label, input, textarea, button { font-family: var(--ui-font); font-size: 16px; }
             button { padding: 6px 12px; }
+            /* Force much taller answer box */
+            #answer {
+                width: 50%;
+                min-height: 500px;
+                height: 70vh !important; /* viewport based */
+                box-sizing: border-box;
+                resize: both;
+                overflow: auto;
+            }
         </style>
         <h1>Azure Monitoring Packs - Author a pack</h1>
         <p>Use the form below to authoring Azure Monitoring Packs and create your own pack. For example:
@@ -55,12 +64,12 @@ def home():
                                   </p>
         <form method="post">
             <label for="question">Question:</label><br>
-            <textarea id="question" name="question" rows="4" cols="60">{{ question }}</textarea><br><br>
+            <textarea id="question" name="question" rows="4" cols="100">{{ question }}</textarea><br><br>
             <label for="ref_urls">Reference URLs (comma or newline separated):</label><br>
-            <textarea id="ref_urls" name="ref_urls" rows="3" cols="60" placeholder="https://example.com/page1, https://example.com/page2">{{ ref_urls }}</textarea><br><br>
+            <textarea id="ref_urls" name="ref_urls" rows="3" cols="100" placeholder="https://example.com/page1, https://example.com/page2">{{ ref_urls }}</textarea><br><br>
             <button type="submit">Submit Question</button><br><br>
             <label for="answer">Answer:</label><br>
-            <textarea id="answer" name="answer" rows="4" cols="60" readonly>{{ answer }}</textarea><br><br>
+            <textarea id="answer" name="answer" cols="100" readonly style="height:70vh;">{{ answer }}</textarea><br><br>
         </form>
     ''', question=question, ref_urls=ref_urls, answer=answer)
 

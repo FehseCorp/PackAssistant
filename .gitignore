@@ -2,9 +2,85 @@
 __pycache__/
 *.py[cod]
 
-# Local environment
+# Local environment (never commit real secrets)
 .env
 .env.*
 
 # VS Code
 .vscode/
+
+# Keep the example template in source control
+!.env.example
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+pipenv/
+.poetry/
+.poetry_cache/
+
+# Packaging / build
+build/
+dist/
+.eggs/
+*.egg-info/
+pip-wheel-metadata/
+wheels/
+
+# Byte-compiled / cache
+*.pyo
+*.pyd
+*.pkl
+*.so
+*.dll
+*.dylib
+.pytest_cache/
+.mypy_cache/
+.pytype/
+ruff_cache/
+.__pycache__/
+
+# Coverage / test artifacts
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+pytestdebug.log
+
+# Logs
+*.log
+logs/
+
+# Tooling
+.editorconfig
+*.code-workspace
+
+# Jupyter/IPython
+.ipynb_checkpoints/
+profile_default/
+.ipython/
+
+# OS / misc
+.DS_Store
+Thumbs.db
+
+# IDEs
+.idea/
+*.iml
+.sublime-project
+.sublime-workspace
+
+# Local dotenv variants (already covered, kept for clarity)
+.env.local
+.env.development
+.env.production
+.env.test
+
+# Node (if frontend assets added later)
+node_modules/
+
+# Security: never commit secrets
+# (Handled by .env patterns above)
